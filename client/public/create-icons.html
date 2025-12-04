@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PWA Icon Generator</title>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>This page will help you create PWA icons. For now, use online tools:</p>
+    <ul>
+        <li><a href="https://www.favicon-generator.org/" target="_blank">Favicon Generator</a></li>
+        <li><a href="https://realfavicongenerator.net/" target="_blank">RealFaviconGenerator</a></li>
+        <li><a href="https://www.pwabuilder.com/imageGenerator" target="_blank">PWA Builder Image Generator</a></li>
+    </ul>
+    <p>Or create simple icons with a sports theme (football, basketball, etc.)</p>
+    <canvas id="icon192" width="192" height="192" style="border: 1px solid #000;"></canvas>
+    <canvas id="icon512" width="512" height="512" style="border: 1px solid #000;"></canvas>
+    <br><br>
+    <button onclick="generateIcons()">Generate Icons</button>
+    <button onclick="downloadIcons()">Download Icons</button>
+    
+    <script>
+        function generateIcons() {
+            // Generate 192x192 icon
+            const canvas192 = document.getElementById('icon192');
+            const ctx192 = canvas192.getContext('2d');
+            
+            // Background gradient
+            const gradient192 = ctx192.createLinearGradient(0, 0, 192, 192);
+            gradient192.addColorStop(0, '#667eea');
+            gradient192.addColorStop(1, '#764ba2');
+            ctx192.fillStyle = gradient192;
+            ctx192.fillRect(0, 0, 192, 192);
+            
+            // Draw sports ball icon
+            ctx192.fillStyle = '#ffffff';
+            ctx192.beginPath();
+            ctx192.arc(96, 96, 60, 0, 2 * Math.PI);
+            ctx192.fill();
+            
+            ctx192.strokeStyle = '#667eea';
+            ctx192.lineWidth = 4;
+            ctx192.beginPath();
+            ctx192.arc(96, 96, 60, 0, 2 * Math.PI);
+            ctx192.stroke();
+            
+            // Draw lines on ball
+            ctx192.strokeStyle = '#667eea';
+            ctx192.lineWidth = 3;
+            ctx192.beginPath();
+            ctx192.moveTo(96, 36);
+            ctx192.lineTo(96, 156);
+            ctx192.stroke();
+            ctx192.beginPath();
+            ctx192.arc(96, 96, 60, Math.PI / 2, -Math.PI / 2);
+            ctx192.stroke();
+            
+            // Generate 512x512 icon
+            const canvas512 = document.getElementById('icon512');
+            const ctx512 = canvas512.getContext('2d');
+            
+            const gradient512 = ctx512.createLinearGradient(0, 0, 512, 512);
+            gradient512.addColorStop(0, '#667eea');
+            gradient512.addColorStop(1, '#764ba2');
+            ctx512.fillStyle = gradient512;
+            ctx512.fillRect(0, 0, 512, 512);
+            
+            ctx512.fillStyle = '#ffffff';
+            ctx512.beginPath();
+            ctx512.arc(256, 256, 160, 0, 2 * Math.PI);
+            ctx512.fill();
+            
+            ctx512.strokeStyle = '#667eea';
+            ctx512.lineWidth = 10;
+            ctx512.beginPath();
+            ctx512.arc(256, 256, 160, 0, 2 * Math.PI);
+            ctx512.stroke();
+            
+            ctx512.strokeStyle = '#667eea';
+            ctx512.lineWidth = 8;
+            ctx512.beginPath();
+            ctx512.moveTo(256, 96);
+            ctx512.lineTo(256, 416);
+            ctx512.stroke();
+            ctx512.beginPath();
+            ctx512.arc(256, 256, 160, Math.PI / 2, -Math.PI / 2);
+            ctx512.stroke();
+        }
+        
+        function downloadIcons() {
+            const canvas192 = document.getElementById('icon192');
+            const canvas512 = document.getElementById('icon512');
+            
+            canvas192.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'pwa-192x192.png';
+                a.click();
+            });
+            
+            setTimeout(() => {
+                canvas512.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'pwa-512x512.png';
+                    a.click();
+                });
+            }, 500);
+        }
+        
+        // Auto-generate on load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>
+
